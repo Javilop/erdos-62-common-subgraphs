@@ -1,0 +1,866 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Common subgraphs with one unrestricted host},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-62-common-subgraphs}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 62\quad / \quad COMMON SUBGRAPHS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Infinite graph theory}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Article and source on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\dif}{\mathbin{\backslash}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\pref}{\operatorname{pre}}
+\newcommand{\suff}{\operatorname{suf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\tp}{\operatorname{tp}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Common subgraphs with one unrestricted host\par}
+\medskip
+{\large Javi Lopez}\qquad 22 December 2026
+\end{center}
+\begin{abstract}
+Let $G$ be any graph of chromatic number $\aleph_1$. Adjoin finitely
+many graphs from the constructions of Lambie-Hanson, Komj\'ath and
+Shelah, and Howe, Huffman, Kohlmeyer and Kruer. For every $m\ge1$
+these hosts share a finite subgraph of chromatic number $m+1$,
+with at most $m$ earlier neighbours per vertex in a suitable order
+and arbitrarily large odd girth. They also share a countable graph
+of chromatic number $\aleph_0$. For infinite families of these
+constructions we give a necessary and sufficient condition for the
+countable conclusion. The proof records finite colouring histories
+and uses pairs of ladder comparisons to identify their predecessors.
+\end{abstract}
+
+\section{Statement and scope}
+
+Erd\H os \cite[p.~224, Problem~4]{erdos} asked whether two graphs of
+chromatic number $\aleph_1$ always share a graph of chromatic number
+four. He also proposed the target $\aleph_0$ and the extension to
+finitely many graphs. This is problem~62 in Bloom's catalogue
+\cite{bloom}. A copy here means an injective map preserving edges.
+All graphs are simple, and additional edges among image vertices
+can be omitted. Odd girth means the shortest odd cycle length, with
+value infinity for a bipartite graph.
+
+We allow any one graph $G$ of chromatic number $\aleph_1$. The other
+hosts may be drawn in any combination from the following list.
+We specify a numerical profile $p_H(j)$ for each construction $H$,
+with $j=0,1,\ldots$.
+\begin{enumerate}
+\item The full ladder graphs of Lambie-Hanson \cite[\S4]{lh}, including
+the choice rule in Section~\ref{s:ladder}, with $p_H(j)=2s_j+1$.
+\item The graphs on hereditarily countable data in Lambie-Hanson's
+seminar \cite{hc} and in the Taylor counterexample of Howe, Huffman,
+Kohlmeyer and Kruer \cite{hhkk}. Again $p_H(j)=2s_j+1$ with the
+block parameters in Section~\ref{s:hc}.
+\item The generic unions $X$ for the forcings $Q_f$ of Komj\'ath and
+Shelah \cite[\S2]{ks}, with the hypotheses of that construction and
+$p_H(j)=f(j)$.
+\end{enumerate}
+
+\begin{thm}\label{t:main}
+Let $\chi(G)=\aleph_1$ and let $\mathcal H$ be any finite family of
+the listed graphs. For every pair of positive integers $m,g$ there
+is a single finite graph $U$ embedding into $G$ and into every
+member of $\mathcal H$, with
+\[
+  \chi(U)=m+1,\qquad
+  \operatorname{odd\,girth}(U)>g.
+\]
+There is a linear order of $U$ in which each vertex has at most $m$
+earlier neighbours. Moreover, $G$ and the members of $\mathcal H$
+share a countable graph of chromatic number exactly $\aleph_0$.
+
+Both conclusions hold for any set-indexed family from the list
+whose profiles are pointwise bounded. Conversely, if the values
+$p_H(j)$ are unbounded at a fixed $j$, every common graph has
+chromatic number at most $2(j+1)$.
+\end{thm}
+
+For $m=3$ this gives the four-colour conclusion with one unrestricted
+host. We use the listed constructions themselves. Arbitrary thinnings,
+two unrestricted hosts, and an ordinary girth bound in place of
+odd girth are outside the assertion. The statement about generic graphs
+concerns the actual unions in universes where they are present. The
+other two parts of the list require no forcing.
+
+\paragraph{Context.}
+The working report \cite{epad} treats families of finite-order shift
+graphs. Proposition~D of \cite{ash} treats pairs of product hosts
+$\Gamma_i\times K_{\aleph_1}$ with $\chi(\Gamma_i)=\aleph_1$.
+Our first step also uses homomorphisms. A homomorphism by itself can
+identify vertices, so we construct injective copies separately.
+For the odd-girth condition alone, Steiner \cite{steiner} proves a
+finite threshold theorem for finding high-chromatic subgraphs of large
+odd girth. Our use of shift labels keeps an order and controls the
+specific earlier vertices to which each new vertex must be joined.
+
+\paragraph{Outline.}
+First put a highly chromatic finite part of $G$ over a shift graph,
+respecting the directions of its edges. Record all choices of tags
+and proposed colours in a finite forest. A branch argument forces the
+chromatic number, and an elementary closure argument separates the
+copies needed inside $G$. For the ladder graphs, a pair of finite
+order tests per tag selects exactly the intended earlier copy.
+On hereditarily countable data the same copies have a simpler
+description by finite tuples. For the generic graphs, the order
+and odd-girth bounds suffice.
+
+\section{Putting an ordered graph over a finite template}
+
+Write $[b]=\{1,\ldots,b\}$ for a positive integer $b$. Orienting a
+graph assigns exactly one direction to each edge. Chromatic numbers
+refer to the underlying undirected graph.
+
+\begin{lem}\label{l:template}
+Let $A$ be oriented with $\chi(A)=\aleph_1$, and let $D$ be a
+finite oriented graph with $\chi(D)\ge K\ge2$. There is a finite
+subgraph $Y$ of $A$ with $\chi(Y)\ge K$ and a map
+$\pi:V(Y)\to V(D)$ taking arrows to arrows.
+\end{lem}
+\begin{proof}
+Fix a proper colouring $\alpha:V(A)\to\omega_1$. For an assignment
+$s\in P=V(D)^{\omega_1}$ keep the arrows $u\to v$ of $A$ for which
+$s(\alpha(u))\to s(\alpha(v))$ in $D$. Suppose that every finite
+subgraph obtained in this way admits a proper colouring in $[K-1]$.
+For each fixed $s$ the whole retained graph then admits such a
+colouring by compactness, since each edge gives a closed condition on
+the compact product $C=[K-1]^{V(A)}$.
+
+With the product topologies of finite discrete factors, the set of
+valid pairs $(s,c)$ is closed in $P\times C$. An invalid pair is
+witnessed by a single edge and finitely many coordinates. Choose a
+minimal closed subset $Z$ of the valid pairs projecting onto $P$.
+Indeed a descending chain has an intersection projecting onto $P$,
+by compactness in each fibre, so Zorn's lemma applies. For every
+nonempty relatively open subset $O$ of $Z$ there is a nonempty
+basic cylinder in $P$ whose entire inverse image in $Z$ lies in $O$.
+The projection of $Z\dif O$ is closed by compactness, and proper
+by minimality.
+
+For each $v$ we can therefore choose a finite partial assignment $p_v$
+away from $\alpha(v)$ and a map $b_v:V(D)\to[K-1]$ such that
+\[
+  (s,c)\in Z,\quad s\supseteq p_v,\quad s(\alpha(v))=i
+  \quad\Longrightarrow\quad c(v)=b_v(i).
+\]
+Start with the empty assignment and treat the finitely many $i$ in
+turn. Over the current assignment and the value $i$ at $\alpha(v)$,
+choose any attained colour at $v$. Intersect these requirements in
+$Z$ and use the cylinder property. Include the current assignment
+and the value $i$ in the refined cylinder, then drop the coordinate
+$\alpha(v)$ from its defining assignment. The new side assignment
+preserves the decisions for all previous $i$.
+
+Give the ordinals below $\omega_1$ distinct infinite binary sequences.
+For $v$ take a finite prefix length separating all the sequences for
+$\dom(p_v)\cup\{\alpha(v)\}$. Record the length, the prefix for
+$\alpha(v)$, the table of side values indexed by prefixes, and $b_v$.
+Only countably many records occur. There are adjacent vertices with
+the same record, say $u\to v$. Their distinguished coordinates are
+different by properness of $\alpha$. Neither is in either side
+assignment, and the two side assignments agree wherever they overlap.
+
+The common map $b_u=b_v$ cannot properly colour $D$, so there is an
+arrow $i\to j$ in $D$ with $b_u(i)=b_v(j)$. Extend both assignments
+at once, putting $i$ at $\alpha(u)$ and $j$ at $\alpha(v)$. Every
+lift in $Z$ gives a monochromatic retained edge, a contradiction.
+\end{proof}
+
+For $d\ge2$ let $\Sh_d(N)$ have the strictly increasing $d$-tuples
+from $[N]$ as vertices. Write $\pref(x)$ and $\suff(x)$ for the
+first and last $d-1$ entries. Its arrows are
+\[
+           z\longrightarrow x
+           \quad\Longleftrightarrow\quad
+           \suff(z)=\pref(x).
+\]
+For each $d,K$ choose $N$ so that $\chi(\Sh_d(N))\ge K$. Indeed, by
+finite Ramsey, in any $(K-1)$-colouring of the $d$-subsets there is a
+$(d+1)$-subset all of whose $d$-subsets have the same colour. Its
+first and last $d$ elements give an arrow.
+
+There is no closed walk of odd length $\ell<d$ in this shift graph.
+Associate $+1$ to a step along an arrow and $-1$ to a step against it.
+If $a_j$ are the partial sums, including $a_0=0$, the windows of
+positions $[a_j,a_j+d-1]$ have a common integer position since
+$\max_j a_j-\min_j a_j\le\ell<d$. The entry there is preserved
+throughout the walk. It would return at a different index of the
+same tuple because $a_\ell$ is odd, contradicting strict increase.
+In particular any graph mapping to the shift graph has no odd cycle
+of length less than $d$.
+
+\section{Separating copies in the unrestricted host}\label{s:copies}
+
+We give a closure argument for making copies of a finite diagram
+over earlier vertices. It will allow a different continuation for
+each possible colouring of an entire group of vertices.
+
+Choose an induced subgraph $A_0$ of $G$ of least possible cardinality
+$\kappa$ subject to its having uncountable chromatic number. Enumerate
+its vertices as $(a_\xi)_{\xi<\kappa}$. For a finite tuple of distinct
+parameters in $A_0$, take any finite graph diagram with those parameters
+and finitely many further vertices. A realization fixes the parameters,
+is injective on the entire diagram, and preserves every prescribed edge.
+Consider the family of images of the further vertices in all such
+realizations. If some finite set meets every member of this family,
+choose one such finite set, disjoint from the parameters. This is
+possible because the images avoid the parameters. Make a fixed choice
+for every tuple and diagram admitting one, including diagrams with no
+realizations.
+
+Close sets of vertices under these choices by iterating the operation
+countably many times. There are only countably many finite diagrams
+for each parameter length. Thus the closure $M_\xi$ of
+$\{a_\eta:\eta<\xi\}$ has cardinality at most
+$\max(\aleph_0,|\xi|)<\kappa$ for $\xi<\kappa$. The chain is increasing
+and continuous, since each choice uses finitely many parameters.
+Omit $M_0$ and use the successive differences
+$M_{\xi+1}\dif M_\xi$ as ordered blocks. In the remaining graph
+discard the edges within blocks and orient all other edges forwards.
+The resulting graph $A$ still has chromatic number $\aleph_1$.
+Indeed each block induces a countably colourable graph by minimality.
+If $A$ had a countable colouring, pairing it with the within-block
+colourings and allowing separate colours on $M_0$ would countably
+colour $A_0$.
+
+\begin{lem}\label{l:forest}
+In a finite rooted forest give each node a finite nonempty list of
+distinct vertices of $A$. Require all its vertices to lie in blocks
+strictly later than the blocks of all its strict ancestors. A graph
+on these occurrences embeds in $G$ if every edge is within one node
+or between comparable nodes and the two underlying vertices of every
+edge are adjacent in $A_0$.
+\end{lem}
+\begin{proof}
+Fix the strict ancestors of a node at their original vertices. We
+prove by induction upwards from the leaves that its entire subtree
+can be realized injectively over those parameters, avoiding any
+given finite set on the new vertices.
+
+If this fails, a finite set meets every image of the subtree.
+Let $\xi$ be the earliest block index at the node itself. All ancestor
+parameters belong to $M_\xi$. By closure there is a finite set inside
+$M_\xi$ meeting every such image. Keep the node's list at its original
+vertices, which are outside $M_\xi$. Realize the children successively
+by induction over the still original ancestor lists, avoiding the
+chosen finite set and the images of previously treated children.
+There are no prescribed edges between different child subtrees.
+This realizes the entire subtree while avoiding the supposed hitting
+set. The same argument for a leaf simply uses its original list.
+Finally realize the roots successively, avoiding earlier images.
+\end{proof}
+
+\section{A finite graph with tagged histories}\label{s:tag}
+
+Fix $m\ge1$ and put
+\[
+       q=m(m-1)+1,\qquad
+       K=1+m\sum_{i=0}^{m-1}\binom qi.
+\]
+We work with any integer $d\ge2$, to be chosen sufficiently large in
+Section~\ref{s:end}. By Lemma~\ref{l:template}, with $D=\Sh_d(N)$
+as above, there is a finite $Y\subseteq A$ with $\chi(Y)\ge K$ and
+an arrow-preserving map $\pi$ into $D$. List the nonempty blocks of
+$Y$ in order as $B_1,\ldots,B_t$.
+
+At depth $j$ of a forest take a node for every choice of
+\begin{itemize}
+\item a history giving a tag in $\{0,\ldots,q-1\}$ and a proposed
+colour in $[m]$ to each vertex in $B_1\cup\cdots\cup B_{j-1}$, and
+\item a tag vector for $B_j$, without proposed colours in $B_j$.
+\end{itemize}
+The node carries one copy of each vertex of $B_j$. For $i<j$ its
+ancestor at depth $i$ has the history restricted to the blocks before
+$B_i$, and the tag vector for $B_i$ read from the history. These
+ancestors are consistent under further restriction. Each node at
+depth greater than one thus has a unique parent. Write $\gamma(v)$
+for the tag of a copy $v$ and $x(v)$ for the tuple under $\pi$ of
+its underlying vertex.
+
+For a copy $v$ of $y\in B_j$, and each $a\in[m]$, let $D_a(v)$ be
+the set of tags occurring with proposed colour $a$ among the earlier
+neighbours of $y$ in $Y$, as recorded in its history. For each
+$a$ with $\abs{D_a(v)}\ge m$ choose one such neighbour as a witness,
+using distinct tags for the different chosen witnesses of $v$.
+This can be done greedily, since there are at most $m$ colours.
+Join $v$ to the corresponding copy in the designated ancestor node.
+Fix all these choices once and put no other edges in $U$.
+
+\begin{lem}\label{l:tag}
+The graph $U$ embeds in $G$, has chromatic number $m+1$ and has no
+odd cycle of length less than $d$. In depth order each vertex has
+at most $m$ earlier neighbours, with distinct tags. Each earlier
+neighbour $z$ of $v$ satisfies $\suff(x(z))=\pref(x(v))$.
+\end{lem}
+\begin{proof}
+The embedding follows from Lemma~\ref{l:forest}. The order and
+shift properties follow from the construction, giving the odd-girth
+bound and the greedy upper bound $\chi(U)\le m+1$.
+
+Suppose $U$ has a proper colouring in $[m]$. Select one branch
+successively. At the current block, for each $y$ choose its tag
+outside all sets $D_a(v)$ of size less than $m$. These sets depend
+only on the history already fixed, so the notation $v$ can refer
+to any current copy of $y$ over that history. At most $m(m-1)$ tags
+are forbidden. Choose the node with this tag vector, and let $b(y)$
+be the actual colour of its copy $v$. Use these colours as proposals
+when passing to the next block.
+
+For each selected copy $v$ we have $\abs{D_{b(y)}(v)}<m$. Otherwise
+the witness for that colour belongs to the branch already chosen and
+its proposed colour is its actual colour, contradicting properness.
+Give $y$ the signature
+\[
+                      \bigl(b(y),D_{b(y)}(v)\bigr).
+\]
+There are at most $K-1$ possible signatures. If $y'\to y$ has equal
+signatures at its ends, the tag of the selected copy of $y'$ lies
+in $D_{b(y)}(v)$, hence in the small set it avoided when chosen.
+Thus the signatures properly colour $Y$ with at most $K-1$ colours,
+contrary to the choice of $Y$.
+\end{proof}
+
+\section{Ordering finitely many ladder entries}\label{s:rich}
+
+Let $\lambda$ be regular uncountable. Suppose $\alpha$ ranges over
+a set $S\subseteq\lambda$ and $C_\alpha$ is a strictly increasing
+cofinal $\omega$-sequence in $\alpha$. Assume that each closed
+unbounded subset of $\lambda$ contains all entries of some
+$C_\alpha$. This is the club-guessing property we use.
+
+\begin{lem}\label{l:rich}
+For any positive integer $L$, one can realize any prescribed strict
+interleaving of finitely many increasing lists of length $L$ as
+pairwise disjoint initial segments of the $C_\alpha$. All entries
+can be taken above any given bound below $\lambda$. The corresponding
+indices $\alpha$ can be chosen afterwards, above the entries and
+in any prescribed order.
+\end{lem}
+\begin{proof}
+Call an increasing tuple of length $L$ rich if it occurs as a prefix
+at unboundedly many indices $\alpha$. Recursively, call a shorter
+tuple rich if unboundedly many next entries extend it to a rich tuple.
+For every tuple which is not rich fix a strict bound below $\lambda$
+on the relevant set of indices or next entries. Take a club $E$ of
+ordinals closed under these bounds on tuples from below them.
+Indeed the closure points are closed under increasing limits and
+are unbounded by taking a countable increasing sequence of successive
+bounds and its supremum, using regularity.
+
+Choose $C_\alpha\subseteq E$. Its prefix of length $L$ is rich, since
+a bound for it would be below the next entry of $C_\alpha$, hence
+below $\alpha$. If its prefix of length $j+1$ is rich, the prefix of
+length $j$ is rich as well. Otherwise a bound for the next entries
+would lie below $C_\alpha(j)$, contradicting that very extension.
+Thus the empty tuple is rich.
+
+Process the desired entries from smallest to largest, each time
+extending the appropriate rich prefix to a rich prefix above all
+entries so far and the initial bound. Each completed prefix now has
+unboundedly many possible indices, proving the last assertion.
+\end{proof}
+
+\section{Embedding into the ladder graphs}\label{s:ladder}
+
+\subsection{The host and the required comparisons}
+
+Here is the construction from \cite[Definition~2.2 and \S4]{lh}
+with the allowed variation in the choice of predecessor.
+Take $\lambda=\omega_2$, let $S$ consist of the ordinals below
+$\lambda$ of cofinality $\omega$ and fix a club-guessing sequence
+as in Section~\ref{s:rich}. Take positive integers $s_j$,
+$n_j=2s_j^2+1$ for $j\in\omega$, and partition $\omega$ into
+consecutive intervals $I_j$ of lengths $n_j$ in that order.
+In \cite{lh} the $s_j$ are fixed by a growth function. Our finite
+embedding uses only positivity and the displayed lengths.
+
+At index $\beta\in S$ take all functions $\tau:S\cap\beta\to\omega$.
+For each $k\in\omega$, an earlier index $\alpha\in S\cap\beta$ is
+eligible if $\tau(\alpha)=k$ and, for every $j\le k$, the two lists
+$C_\alpha[I_j]$ and $C_\beta[I_j]$ are disjoint and have type
+\[
+                   0^{s_j}(01)^{n_j-s_j}1^{s_j}.
+\]
+The word gives the two lists in increasing joint order, with $0$
+for the earlier index. When there is an eligible index, join $\tau$
+to its restriction to $S\cap\alpha$ for one eligible $\alpha$.
+Lambie-Hanson takes the least such index. We allow any selection
+provided an eligible index is always selected when one exists.
+We will make the index unique at every level used for a prescribed
+edge.
+
+In one interval suppress $j$ and write $s=s_j$, $n=n_j$. Number the
+positions in each list from the right, with position $0$ the largest.
+If $Z_i$ and $X_i$ denote the entries for the earlier and later
+copies, respectively, the required type is equivalent to
+\begin{equation}\label{e:type}
+ Z_0<X_s,\qquad
+ Z_i<X_{i+s}<Z_{i-1}\quad (1\le i\le n-1-s).
+\end{equation}
+Indeed, reading the two decreasing lists together begins with $s$
+entries from the later one, then alternates, and ends with $s$
+entries from the earlier one.
+
+\subsection{Two orders of the positions}
+
+Use intervals $2h,2h+1$ for each tag $0\le h<q$. Call them the
+lower and upper tests for $h$. Each uses its own $n,s$. Require
+\begin{equation}\label{e:d}
+        d-1\ \ge\ \left\lfloor\frac{n-1}{s}\right\rfloor
+        \qquad(0\le j<2q).
+\end{equation}
+In particular the occurrences of $x_{d-1-t}$ below are defined for
+$x=(x_0,\dots,x_{d-1})$. In comparing windows of length $d-1$ we
+use lexicographic order starting at the \emph{last} entry.
+
+For each copy $v$ of $U$, write $x=x(v)$. To order all the positions
+in the test interval, give position $i$ of $v$ the following keys.
+Compare primary keys first, in increasing order.
+\[
+\begin{array}{c|c|c|c|c}
+\text{test}&i&\text{range}&\text{primary key}&\text{secondary key}\\ \hline
+\text{lower}&t(s+1)+a&0\le a\le s&x_{d-1-t}&-a(n+1)-t\\
+\text{upper}&ts+a&0\le a<s&x_{d-1-t}&-a(n+1)+t
+\end{array}
+\]
+Use the usual order of the secondary keys with the following
+refinement. In the lower test group the two keys $-1,0$ in a single
+interval above all other keys. In the upper test group the two keys
+$0,1$ in a single interval above all negative keys and below all
+keys at least $2$. These keys correspond exactly to positions
+$0$ and $b$, where $b=s+1$ in the lower test and $b=s$ in the
+upper test. Both positions exist, since $s+1\le 2s^2=n-1$.
+Within this joint interval use instead the lexicographically
+ordered pairs
+\[
+  \begin{array}{c|cc}
+     \text{position}&0&b\\ \hline
+     \text{refined key}&(\suff(x),M(v))&(\pref(x),T(v)).
+  \end{array}
+\]
+Here $M$ and $T$ are numbers to be specified separately for each test.
+Break all remaining ties by distinct copy identifiers. Within one
+list an increase of the quotient $t$ decreases the primary key, and
+at fixed $t$ the secondary key decreases with $a$. The grouping
+cannot reverse this order, since the special positions of the same
+list have distinct primary keys. Thus these are strict interleavings
+of increasing lists when read from left to right.
+
+\begin{lem}\label{l:tests}
+Let $z$ be an earlier copy and $v$ a later one, with tuples
+$u=x(z)$ and $x=x(v)$. In the lower test the type
+\eqref{e:type} requires $X_{s+1}<Z_0$. This comparison orders
+$(\pref(x),T(v))$ below $(\suff(u),M(z))$, with the prescribed
+tie-breaking. In the upper test it requires $Z_0<X_s$, ordering
+$(\suff(u),M(z))$ below $(\pref(x),T(v))$ with tie-breaking.
+When $\suff(u)=\pref(x)$, in each test the indicated comparison
+alone suffices for the entire type.
+\end{lem}
+\begin{proof}
+The comparisons are necessary by \eqref{e:type}. Their primary
+keys compare the last entries of the two windows. When these
+entries agree the joint interval compares the windows in the specified
+order, then the numerical fields and finally the identifiers.
+This also explains the comparison when the primary keys differ.
+
+Suppose now that $u_{j+1}=x_j$ for $0\le j<d-1$. In the lower
+test, $Z_0<X_s$ follows from $u_{d-1}=x_{d-2}<x_{d-1}$. Consider
+$1\le i\le n-1-s$ and write $i=t(s+1)+a$. If $a=0$, then
+$t\ge1$. The primary key of $Z_i$ is strictly less than the
+common primary key of $X_{i+s}$ and $Z_{i-1}$. These last two
+have remainder $s$ and quotients $t$ and $t-1$, giving
+$X_{i+s}<Z_{i-1}$. If $a>0$, all three primary keys agree. Their
+ordinary secondary keys, in the order $Z_i,X_{i+s},Z_{i-1}$, are
+\[
+       -a(n+1)-t,\qquad -(a-1)(n+1)-t-1,\qquad
+       -(a-1)(n+1)-t .
+\]
+They increase strictly. The only comparison between two grouped
+keys is $X_{s+1}<Z_0$ at $i=1$, precisely the comparison in the
+statement.
+
+In the upper test write $i=ts+a$. For $0\le i\le n-1-s$, the
+primary keys of $Z_i$ and $X_{i+s}$ agree and the ordinary secondary
+key increases by one. Only $i=0$ compares two grouped keys, giving
+the stated test. For $i\ge1$ it remains to compare $X_{i+s}$ with
+$Z_{i-1}$. If $a=0$ the latter has larger primary key. If $a>0$
+the primary keys agree and the secondary key of $Z_{i-1}$ exceeds
+that of $Z_i$ by $n+1$, hence exceeds that of $X_{i+s}$ by $n$.
+This comparison is preserved by the grouping.
+\end{proof}
+
+\subsection{Isolating a predecessor}
+
+Order all copies in $U$ by increasing depth, with arbitrary order
+within a depth. Give them distinct integer ranks $R(v)$ from $1$
+to $P=\abs{V(U)}$. For the two tests for $h$ use the following
+numbers for the position-$0$ field.
+\[
+ \begin{array}{c|ccc}
+       &\gamma(z)<h&\gamma(z)=h&\gamma(z)>h\\ \hline
+   M_{\rm lower}(z)&0&R(z)&P+2\\
+   M_{\rm upper}(z)&0&R(z)&-2
+ \end{array}
+\]
+If $v$ has an earlier neighbour $w$ in $U$ of tag $h$, there is
+exactly one by Lemma~\ref{l:tag}. Use
+\[
+ \begin{array}{c|cc}
+    &\text{such a }w\text{ exists}&\text{no such }w\\ \hline
+   T_{\rm lower}(v)&R(w)-\tfrac12&0\\
+   T_{\rm upper}(v)&R(w)+\tfrac12&P+1
+ \end{array}
+\]
+in the respective positions $b$.
+
+Concatenate the interleavings in interval order, up to and including
+interval $2q-1$. Lemma~\ref{l:rich} gives a distinct ladder index
+$\alpha_v$ for each copy $v$, in the order of the copies, realizing
+the entire pattern. At index $\alpha_v$ place the function
+$\tau_v:S\cap\alpha_v\to\omega$ which has value $2\gamma(z)+1$ at
+$\alpha_z$ precisely when one of the following holds.
+\begin{itemize}
+\item $z$ belongs to a strict ancestor node of the node of $v$,
+\item $z$ precedes $v$ in their common node.
+\end{itemize}
+Give all remaining indices value $0$. In particular, other nodes at
+the same depth are inactive. Whenever $z$ is active in this rule,
+\[
+                 \tau_v\res(S\cap\alpha_z)=\tau_z.
+\]
+Indeed the active copies before $z$ are precisely the copies of its
+own ancestor nodes and the preceding copies in its own node. This
+is why the second case of the rule is included.
+
+Let $w$ be an earlier neighbour of $v$ in $U$ and $h=\gamma(w)$.
+The candidate $\alpha_w$ has value $2h+1$. Its suffix equals the
+prefix at $v$. In every test pair below $h$ the values $P+2$ and
+$-2$ put its marker strictly on the required sides of the thresholds.
+At $h$ it passes by the two half-integer thresholds.
+Lemma~\ref{l:tests} gives every required type through $2h+1$.
+
+Any competing index at that value must come from an active copy
+$z$ of tag $h$. If its suffix differs from the prefix at $v$, the
+smaller suffix fails the lower comparison and the larger fails
+the upper one. With equal windows, both tests force
+\[
+                     R(w)-\tfrac12<R(z)<R(w)+\tfrac12.
+\]
+Only $w$ qualifies. The host therefore selects $\alpha_w$ and joins
+$\tau_v$ to $\tau_w$. This holds for every required edge, irrespective
+of any extra edges, including those created at level $0$. The indices
+are distinct, so the embedding is injective.
+
+\section{The hosts on hereditarily countable data}\label{s:hc}
+
+The two constructions here allow the ladder entries to be specified
+as part of a vertex. In both, $M$ is a transitive hereditarily countable
+set, $\delta=M\cap\omega_1$ is a nonzero limit ordinal and
+$C$ is a cofinal $\omega$-sequence in $\delta$, strictly increasing
+in \cite{hhkk}. In both cases we construct increasing sequences.
+Take successive blocks of $C$ of lengths $n_j$ starting at zero.
+The graph contains all vertices of the stipulated form.
+\begin{itemize}
+\item In Lambie-Hanson's seminar \cite[PDF pp.~56, 63, 72]{hc} a
+vertex is $(M,f,C)$, where $f:M\cap\Sigma\to\omega$ and $\Sigma$
+is the vertex set. Each $s_j$ is a positive integer determined by
+the growth function and $n_j=2s_j^2+1$. The block test is the
+disjoint type of Section~\ref{s:ladder}.
+\item In \cite[eqs.~(3.1)--(3.3), (4.1)--(4.4)]{hhkk} a vertex
+is $(M,\delta,h,C)$ with $h:M\to\omega$. Here $s_j=j+1$ and
+$n_j=4(s_j+1)^2+1$. For $s=s_j$, $n=n_j$, the test on the earlier
+tuple $A$ and the later tuple $B$, indexed from zero in increasing
+order, is
+\begin{equation}\label{e:hhkk}
+ A(i)<B(i-s),\qquad B(i)<A(i+s+1)
+ \quad(s+1\le i\le n-s-2).
+\end{equation}
+\end{itemize}
+Write $\varphi_v$ for the function $f$ or $h$ at a vertex $v$.
+At layer $k$, the graph chooses one predecessor $u$ whenever possible
+among vertices satisfying
+\[
+  u\in M_v,\qquad \varphi_v(u)=k,\qquad
+  \text{the block tests from $u$ to $v$ hold for every $j\le k$}.
+\]
+Vertex data are set-coded, so $u\in M_v$ implies
+$\operatorname{rank}(u)<\operatorname{rank}(M_v)
+ <\operatorname{rank}(v)$. In the first construction the definition
+of $\Sigma$ is read by rank recursion, since the domain test for $f$
+only refers to codes of lower rank.
+
+\begin{lem}\label{l:hc}
+A finite graph embeds into either of these hosts exactly when it
+has the following data for the corresponding block tests.
+\begin{enumerate}
+\item A linear order, with the $r_v$ edges coming to $v$ from
+earlier vertices labelled bijectively by $0,\ldots,r_v-1$.
+\item At each vertex, an increasing $n_j$-tuple of integers for each
+$j<\max_v r_v$, such that each edge of label $k$ passes all the
+tests $j\le k$ in the given order.
+\end{enumerate}
+For an edgeless graph take no tuples, with $\max_v r_v=0$ if the
+vertex set is empty. When an embedding
+exists, it can avoid any prescribed finite set of vertices.
+\end{lem}
+\begin{proof}
+Order the images by increasing rank, breaking ties arbitrarily. The
+incoming edges have distinct labels. Replacing the labels at each
+vertex by their ranks starting at zero can only drop tests.
+For disjoint-type tests take the block entries in increasing order.
+Every tested block has the prescribed size, and an untested block
+may be filled arbitrarily. Within each block jointly replace the
+entries by their integer order ranks, preserving equalities.
+
+Conversely, place successive blocks in successive disjoint finite
+intervals of natural numbers by a common increasing relabelling within
+each block. This prescribes a finite prefix for each $C_v$. Construct
+the vertex codes in the given order. At $v$ choose a countable nonzero
+limit $\delta_v$ above the prefixes and above the ranks of all earlier
+codes and all vertices to be avoided. Let $D$ be the least transitive
+set containing the earlier codes as elements. It is countable by
+hereditary countability, and every ordinal in $D$ is below $\delta_v$
+by the rank bound. Hence
+\[
+                 M_v=\delta_v\cup D
+\]
+is transitive, hereditarily countable and has $M_v\cap\omega_1=\delta_v$.
+Complete the prescribed prefix to a strictly increasing cofinal
+sequence in $\delta_v$. Give each required earlier neighbour its
+assigned label under $\varphi_v$ and put the spare value $\max_w r_w$
+everywhere else on the domain. This includes any additional vertex
+codes brought in by transitivity. For a required edge the earlier
+vertex is now the unique eligible predecessor at its label. The new
+codes have increasing ranks and avoid the forbidden set.
+\end{proof}
+
+Apply the criterion to the graph $U$ of Lemma~\ref{l:tag}. Give its
+incoming edges arbitrary distinct consecutive labels starting at
+zero. Require
+\begin{equation}\label{e:hc_d}
+             d-1\ge\left\lfloor \frac{n_j-1}{s_j+1}\right\rfloor
+             \qquad(0\le j<m).
+\end{equation}
+Use the lower order of Section~\ref{s:ladder} in block $j$, with
+the \emph{ordinary} secondary keys and no joint interval. Namely,
+position $i=t(s_j+1)+a$ from the right, $0\le a\le s_j$, has
+lexicographic key
+\[
+  \bigl(x_{d-1-t},-a(n_j+1)-t,R(v)\bigr),\qquad x=x(v).
+\]
+Here $R(v)$ is a distinct integer identifier. Take joint integer
+ranks in each block. The lower-test calculation in
+Lemma~\ref{l:tests} gives \eqref{e:type} for every edge because its
+tuples form a shift. In particular the formerly special comparison
+$X_{s+1}<Z_0$ now follows from the secondary keys $-1<0$.
+In increasing order \eqref{e:type} gives $A(i)<B(i-s)$ for
+$s\le i<n$ and $B(i)<A(i+s+1)$ for $0\le i\le n-s-2$.
+Thus it implies \eqref{e:hhkk} as well. This embeds the same $U$
+in both kinds of hereditary host.
+
+\section{Embedding into the generic graphs}\label{s:generic}
+
+We use the forcing $Q_f$ of Komj\'ath and Shelah
+\cite[\S2, pp.~3--4 of the preprint]{ks}. Work in its ground model
+with $f:\omega\to\omega$ strictly increasing and the club-guessing
+sequence on the countable limit ordinals as there. We use the
+ladders in increasing order. Write $X$ for the graph whose edges are
+the union of the finite graphs in the generic filter.
+
+\begin{lem}\label{l:generic}
+Let $F$ be any finite graph with a linear order in which at most
+$m$ neighbours of each vertex are earlier, where $m\ge1$. Suppose
+$F$ has no odd cycle of length at most $f(m)$. Then $X$ contains
+arbitrarily many vertex-disjoint copies of $F$.
+\end{lem}
+\begin{proof}
+It suffices to add one copy disjointly to an arbitrary condition. In the notation of \cite{ks} a condition has finite support
+$s\subseteq\omega_1$ and a graph on a subset $u$ of limit ordinals
+in $s$. There are edge colours in $\omega$ and at each graph vertex
+$\alpha$ an increasing list of ordinals $h_i(\alpha)$ below $\alpha$
+of length $m(\alpha)$. We describe all new data and check the
+requirements on them.
+
+Place the vertices of $F$ at new limit ordinals in the given order
+above the old support. For each vertex, label its edges from earlier
+vertices injectively in $\{0,\ldots,m-1\}$. This labels every edge
+once and meets the local injectivity requirement. Give each new
+vertex the same list
+\[
+             h_0<\cdots<h_{L-1},\qquad L=\max\{m,f(m)+1\}.
+\]
+To arrange the new indices and this list together, use
+Lemma~\ref{l:rich} with $\lambda=\omega_1$. For the new ladders,
+first choose all entries of index $0$ above the old support, then
+$h_0$ above these. Choose all entries of index $1$ above $h_0$, then
+$h_1$ above those, and continue. The proof of the lemma permits each
+additional bound as the rich prefixes are extended. Finally choose
+the realizing limit ordinals in vertex order above $h_{L-1}$.
+Thus the minimum of every new ladder is below $h_0$ and there is a
+ladder entry strictly between consecutive $h_i$. Enlarge the support
+by the new vertices and the auxiliary ordinals, with only the new
+vertices added to $u$.
+
+For an integer $r\ge0$, let $Y_r$ consist of the edges with labels at
+least $r$. In the new component, any vertex incident to such an edge
+has list length $L\ge r$. If $x,y$ are connected there in $i\ge1$
+steps in $Y_r$ and $i\le j\le f(r)-i$, then $r<m$ and
+\[
+          h_{j-i}(x)<h_j(y)<h_{j+i}(x).
+\]
+Indeed the lists coincide and $j+i\le f(r)\le f(m)<L$. Finally
+$Y_r$ in this component has no odd circuit of length at most $f(r)$
+for $r<m$, by the hypothesis on $F$, and is empty for $r\ge m$.
+These are the three extra conditions of \cite[\S2]{ks}. There is
+no path between old and new graph vertices. All old data and the
+graph on the old support are unchanged, as the extension order
+requires.
+
+Hence the conditions containing a copy are dense. Apply the same
+argument to any finite disjoint union of copies of $F$, which
+satisfies the identical order and odd-cycle hypotheses.
+\end{proof}
+
+The lemma also applies to a finite graph specified in a further
+extension. Its isomorphism type with a witnessing vertex order is
+coded by finite data on natural numbers, already present in the
+ground model. Only the finite copy assertion from the generic union
+is needed.
+
+\section{The common graph}\label{s:end}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Assume pointwise boundedness, automatic for finite $\mathcal H$.
+Given $m,g$, take $q,K$ from Section~\ref{s:tag}. Choose $d\ge2$
+larger than $g$ and all $f(m)$ from the generic hosts. Require also
+\eqref{e:d} for the first $2q$ intervals in each ladder host and
+\eqref{e:hc_d} for the first $m$ blocks in each hereditary host.
+Such a $d$ exists. At each of the finitely many indices in use the
+profiles bound $s_j$ and hence also $n_j$ in both block constructions.
+
+Form the single graph $U$ of Lemma~\ref{l:tag} with this $d$. It
+embeds in $G$ and has the claimed chromatic number, order and
+odd-girth bound. Sections~\ref{s:ladder} and~\ref{s:hc} embed it
+separately into each ladder or hereditary host using its own
+parameters. Lemma~\ref{l:generic} gives the generic embeddings.
+
+Repeat with $m=1,2,\ldots$, taking fresh copies at each step. In $G$
+delete the finitely many vertices used so far, which leaves chromatic
+number $\aleph_1$. In each ladder host take the new indices above the
+old ones by Lemma~\ref{l:rich}. In each hereditary host use the
+avoidance statement of Lemma~\ref{l:hc}. In each generic graph
+take more disjoint copies than there are previously used vertices
+and keep one avoiding them. The disjoint union of the resulting
+finite graphs embeds in every host. It is countable and has
+chromatic number exactly $\aleph_0$.
+
+Conversely, fix $j$ at which the profiles are unbounded. For any
+finite common graph $F$, choose $H$ with $p_H(j)\ge |V(F)|$ and
+consider a copy in $H$. In the order of ladder indices, ranks
+or generic ordinals, respectively, each vertex has at most one
+earlier neighbour per layer. In the generic case take a single
+condition containing all the finitely many copy edges, possible
+by directedness of the filter. The layers below $j$ therefore admit
+a greedy $(j+1)$-colouring.
+
+In the layers numbered at least $j$, the host excludes odd cycles
+of length at most $p_H(j)$. Indeed for both Lambie-Hanson constructions
+projection to the entries in block $j$ maps such a cycle to an odd
+closed walk of the same length in the disjoint-type graph, excluded
+by \cite[Theorem~2.4(2), Proposition~2.8]{lh}. For the other hereditary
+construction this is \cite[Lemma~4.1]{hhkk}, and for the generic
+graph it is condition~(3) in \cite[\S2]{ks}. Thus the higher layers
+of the copy are bipartite. Pairing colours gives $\chi(F)\le 2(j+1)$.
+The same bound for any common graph now follows by compactness of
+finite-colour graph colouring.
+\end{proof}
+
+\paragraph{Verification and attribution.}
+The \href{\repo}{GitHub repository} contains this article, its
+\LaTeX\ source, finite tests and Lean~4 proofs of two parts of the
+argument. In \texttt{Audit.finite} the colours on a realized branch are
+viewed as a response to a full tag vector. The recursive definition of the branch makes this response causal.
+The colours through any block depend only on the tags through that block. Lean proves that
+some vertex then sees at least $m$ distinct earlier tags in its own
+colour. It also checks the marker inequalities and uniqueness given
+the two necessary window comparisons. The passage from a colouring
+to the response, the interleavings, the infinite arguments and the
+embedding claims use the written proofs. Javi Lopez used OpenAI Codex
+extensively for research, writing, programming and verification.
+Exploratory work with Anthropic Claude on product graphs also informed
+the search.
+
+\par\medskip
+The finite tests compare the proposed ladder orders with the literal
+disjoint-type words. They also check the coordinate inequalities,
+the restriction identities and uniqueness of the prescribed predecessors
+on a branching example. These tests are separate from the proofs.
+
+\clearpage
+\begin{thebibliography}{9}
+\setlength{\itemsep}{6pt}
+\bibitem{erdos}
+P.~Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1987-28.pdf#page=2}{Some problems
+on finite and infinite graphs},
+\emph{Contemporary Mathematics} \textbf{65} (1987),
+Problem~4, p.~224.
+\bibitem{bloom}
+T.~Bloom, \href{https://www.erdosproblems.com/62}{Erd\H os Problems,
+no.~62}. See also the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/62.lean}{Formal Conjectures statement}.
+\bibitem{lh}
+C.~Lambie-Hanson,
+\href{https://arxiv.org/abs/1902.08177}{On the growth rate of
+chromatic numbers of finite subgraphs},
+\emph{Advances in Mathematics} \textbf{369} (2020), 107176.
+\href{https://arxiv.org/pdf/1902.08177v2#page=6}{Preprint, \S4,
+pp.~6--7}.
+\bibitem{hc}
+C.~Lambie-Hanson,
+\href{https://speakerdeck.com/clambiehanson/finite-subgraphs-of-uncountable-graphs}{Finite subgraphs of uncountable graphs},
+Carnegie Mellon Mathematical Logic Seminar, 28 April 2020.
+\href{https://files.speakerdeck.com/presentations/edc6824671404d69844ed20f67663e96/cmu_seminar.pdf#page=56}{Slides, PDF pp.~56, 63, 72}.
+\bibitem{hhkk}
+W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2611.00746v1}{A ZFC counterexample to
+Taylor's conjecture on finite subgraphs},
+\href{https://hexagonmath.org/pdf/2611.00746v1#page=3}{Hexagon:2611.00746v1,
+\S\S3--4} (2026).
+\bibitem{ks}
+P.~Komj\'ath and S.~Shelah,
+\href{https://arxiv.org/abs/math/0212064}{Finite subgraphs of
+uncountably chromatic graphs},
+\emph{Journal of Graph Theory} \textbf{49} (2005), 28--38.
+\href{https://arxiv.org/pdf/math/0212064v1#page=3}{Preprint,
+\S2, pp.~3--4}.
+\bibitem{epad}
+Erd\H os Problem a Day,
+\href{https://erdosproblemaday.com/report/62}{Working report on
+problem~62}, 27 July 2026.
+\bibitem{ash}
+J.~Rusakiewicz,
+\href{https://github.com/jrusakie/erdos62-partial-results/blob/6ebdd98286f22b490e484e9ece8f9b91ee31132b/proof.md}{Erd\H os Problem \#62: a finite combinatorial shadow
+of the problem, and structural results}, \S5, Proposition~D.
+\bibitem{steiner}
+R.~Steiner,
+\href{https://arxiv.org/abs/2608.02522}{Locally bipartite subgraphs
+via multicolor Ramsey numbers}, arXiv:2608.02522 (2026).
+\end{thebibliography}
+\end{document}
