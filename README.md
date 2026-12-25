@@ -41,6 +41,8 @@ The [Lean proofs](formal/Signatures.lean) and [interfaces](formal/Audit.lean) co
 
 There are 15 axiom reports, seven deliberately altered interfaces and a fresh kernel replay including the imports. The proof that a proper colouring would give such a causal response, the order tests, all embeddings, the set theory and the infinite conclusions are written mathematics. The finite computations are checks on the construction.
 
+A [separate verification guide](VERIFICATION-GUIDE-hbz9gy.md) checks Lemma 2, Lemmas 5–8, Section 9 and the host definitions against the cited sources step by step.
+
 ### Credit and licensing
 
 The paper cites the original constructions and related partial results. Javi Lopez used OpenAI Codex extensively for research, proof development, verification, programming and writing. Exploratory work with Anthropic Claude on product graphs also informed the search.
